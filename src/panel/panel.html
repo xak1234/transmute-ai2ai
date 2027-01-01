@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Transmute</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header>
+      <div class="title-row">
+        <h1>Transmute <small id="version"></small></h1>
+        <a href="diagnostics.html" target="_blank" rel="noopener">Diagnostics</a>
+      </div>
+      <details class="help">
+        <summary>How it works</summary>
+        <p>Choose a Host and a Guest. The Host always starts the conversation.</p>
+        <p>Use the Host and Guest buttons on the chat pages, or choose both chats below. All Transmute panels share the same pair.</p>
+        <p>Once connected, send a message normally in Host. Its completed reply is relayed automatically.</p>
+      </details>
+      <div class="status-card">
+        <div class="relay-row">
+          <p id="relay-status" role="status"></p>
+          <button id="relay-toggle" type="button" class="small" disabled>Pause relay</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">Idle</p>
+      </div>
+    </header>
+    <form id="form">
+      <div class="chat-card peer-a">
+        <div class="chat-heading">
+          <label for="a-pick" class="peer-tag">Host</label>
+          <p id="a-ready" class="readiness" data-state="unselected"><i class="ready-led" aria-hidden="true"></i><span>Not selected</span></p>
+          <span id="a-lock" class="lock" title="This is the Guest's window. Change the Host from the Host's window or with the buttons on the chat pages." hidden>Locked</span>
+          <button id="a-show" type="button" class="small" aria-label="Show Host window" disabled>Show</button>
+        </div>
+        <div class="service-picker">
+          <select id="a-service" aria-label="Host service"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="grok">Grok</option><option value="gemini">Gemini</option></select>
+          <button id="a-open" type="button" class="small">Open chat</button>
+        </div>
+        <select id="a-pick" aria-describedby="a-details" required></select>
+        <p id="a-details" class="chat-details">Choose the Host chat.</p>
+      </div>
+      <div class="chat-card peer-b">
+        <div class="chat-heading">
+          <label for="b-pick" class="peer-tag">Guest</label>
+          <p id="b-ready" class="readiness" data-state="unselected"><i class="ready-led" aria-hidden="true"></i><span>Not selected</span></p>
+          <button id="b-show" type="button" class="small" aria-label="Show Guest window" disabled>Show</button>
+        </div>
+        <div class="service-picker">
+          <select id="b-service" aria-label="Guest service"><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="grok">Grok</option><option value="gemini">Gemini</option></select>
+          <button id="b-open" type="button" class="small">Open chat</button>
+        </div>
+        <select id="b-pick" aria-describedby="b-details" required></select>
+        <p id="b-details" class="chat-details">Choose the Guest chat.</p>
+      </div>
+      <label class="field">
+        <span class="field-label">Opening prompt</span>
+        <textarea id="prompt" rows="3" placeholder="Introduce yourself briefly, then ask the other AI one interesting question."></textarea>
+      </label>
+      <label class="check">
+        <input id="auto-start" type="checkbox" />
+        <span>Auto-start once when both chats are ready <span class="muted">(uses the opening prompt above or the suggested introduction if blank)</span></span>
+      </label>
+      <div class="row">
+        <label class="inline" for="cap">Max forwards</label>
+        <input id="cap" type="number" min="1" max="999" value="99" required />
+        <button id="start" type="submit">Start</button>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+      <div class="row extend">
+        <input id="extend-by" type="number" min="1" max="999" value="10" aria-label="Forwards to add" />
+        <button id="extend" type="button" disabled title="Add forwards to the running relay, or continue one that reached its limit">Add forwards</button>
+      </div>
+      <label class="check">
+        <input id="always-headers" type="checkbox" />
+        <span>Always show headers <span class="muted">(otherwise only the first 2 forwards say who is talking to whom)</span></span>
+      </label>
+    </form>
+    <section>
+      <h2>Scheduled follow-ups</h2>
+      <p class="hint">An AI can book one by writing <code>[[schedule 2h: what to check]]</code> in a reply. When it is due, you get a notification and start it here.</p>
+      <ol id="followups"></ol>
+    </section>
+    <section>
+      <h2>Transcript</h2>
+      <ol id="transcript"></ol>
+    </section>
+    <script src="panel.js"></script>
+  </body>
+</html>

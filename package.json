@@ -1,0 +1,27 @@
+{
+  "name": "transmute",
+  "version": "0.2.11",
+  "description": "AI2AI web connector: a Chrome extension that lets two ChatGPT, Claude, Grok or Gemini web chats talk to each other.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xak1234/transmute-ai2ai.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "test": "node --experimental-strip-types --test test/chatgpt-adapter.test.ts test/chatgpt-submit.test.ts test/chats.test.ts test/claude-adapter.test.ts test/composer.test.ts test/gemini-adapter.test.ts test/grok-adapter.test.ts test/manual-host.test.ts test/relay-regressions.test.ts test/run.test.ts test/schedule.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --allowUnreachableCode false --noFallthroughCasesInSwitch",
+    "test:browser": "node test/browser-smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.4",
+    "esbuild": "^0.25.10",
+    "linkedom": "^0.18.11",
+    "typescript": "^5.9.3",
+    "playwright": "^1.64.1",
+    "@types/node": "^25.0.0"
+  }
+}

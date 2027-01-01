@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Transmute · Handoff diagnostics</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <h1>Handoff diagnostics</h1>
+    <p id="status" role="status">Reading…</p>
+    <p>Review the captured run, selected tabs and the latest messages detected on each page.</p>
+    <div class="actions">
+      <button id="refresh" type="button">Refresh capture</button>
+      <button id="download" type="button" disabled>Save diagnostics</button>
+    </div>
+    <pre id="output"></pre>
+    <script src="diagnostics.js"></script>
+  </body>
+</html>
