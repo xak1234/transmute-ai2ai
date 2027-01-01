@@ -307,6 +307,10 @@ try {
       const tabs = await chrome.runtime.sendMessage({ type: "tabs" });
       return urls.map((url) => tabs.find((tab) => tab.url === url).tabId);
     }, urls);
+    // A panel lists chats for its chosen service, and an earlier check leaves Gemini selected.
+    for (const control of [panel, second]) {
+      for (const peer of ["a", "b"]) await control.selectOption(`#${peer}-service`, "chatgpt");
+    }
     for (const control of [panel, second]) {
       await control.waitForFunction((ids) => ids.every((id) => document.querySelector(`#a-pick option[value="${id}"]`)) &&
         document.querySelector("#a-pick").value === "" && document.querySelector("#b-pick").value === "", ids);
